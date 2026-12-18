@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${moto.marca + ' ' + moto.modelo + ' · Detalles'}">Detalles de Moto</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a th:href="@{/}" class="logo">MOTO<span>GARAGE</span></a>
+            <a th:href="@{/}" class="btn btn-secondary">← Volver al catálogo</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="detalle-card">
+            <div class="detalle-grid">
+                <div class="detalle-media" th:switch="${moto.modelo}">
+                    <img th:case="'MT-07'"
+                         src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                    <img th:case="'Z900'"
+                         src="https://images.unsplash.com/photo-1558981852-426c6c22a060?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                    <img th:case="'CB500F'"
+                         src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                    <img th:case="'Monster'"
+                         src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                    <img th:case="'F 900 R'"
+                         src="https://images.unsplash.com/photo-1558980664-10e7170b5df9?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                    <img th:case="'V-Strom 800'"
+                         src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                    <img th:case="*"
+                         src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80"
+                         th:alt="${moto.marca + ' ' + moto.modelo}"
+                         referrerpolicy="no-referrer">
+                </div>
+
+                <div class="detalle-info">
+                    <span class="badge" th:text="${moto.marca}">Marca</span>
+                    <h1 class="detalle-titulo" th:text="${moto.marca + ' ' + moto.modelo}">Modelo</h1>
+
+                    <div class="detalle-datos">
+                        <div class="dato-box">
+                            <span class="dato-label">Cilindrada</span>
+                            <strong class="dato-valor" th:text="${moto.cilindrada} + ' cc'">0 cc</strong>
+                        </div>
+                        <div class="dato-box">
+                            <span class="dato-label">Precio</span>
+                            <strong class="dato-valor" th:text="${#numbers.formatDecimal(moto.precio, 1, 'POINT', 2, 'COMMA')} + ' €'">0,00 €</strong>
+                        </div>
+                    </div>
+
+                    <div class="detalle-descripcion">
+                        <h2>Descripción y ficha</h2>
+                        <p th:text="${moto.descripcion}">Descripción completa</p>
+                    </div>
+
+                    <div class="detalle-acciones">
+                        <button type="button" id="btn-compartir" class="btn btn-primary">Copiar enlace de esta moto</button>
+                        <span id="mensaje-copiado" class="mensaje-estado" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>MotoGarage · Ficha de vehículo</p>
+        </div>
+    </footer>
+</body>
+</html>

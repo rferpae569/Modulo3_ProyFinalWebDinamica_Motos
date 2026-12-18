@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoGarage · Catálogo de Motos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a th:href="@{/}" class="logo">MOTO<span>GARAGE</span></a>
+            <p class="subtitle">Catálogo dinámico con Spring Boot</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-buscador">
+            <h1>Encuentra tu próxima moto</h1>
+            <p>Filtra por marca o modelo y entra en cada ficha para ver todos los detalles.</p>
+
+            <form id="form-buscador" class="buscador" th:action="@{/}" method="get">
+                <input
+                    id="input-buscador"
+                    type="text"
+                    name="q"
+                    th:value="${query}"
+                    placeholder="Ej. Yamaha, MT-07, Ducati..."
+                    aria-label="Buscar moto por marca o modelo"
+                >
+                <button type="submit" class="btn btn-primary">Buscar</button>
+                <button type="button" id="btn-limpiar" class="btn btn-secondary">Limpiar</button>
+            </form>
+        </section>
+
+        <section class="catalogo-section">
+            <div class="catalogo-header">
+                <h2>Listado de motos</h2>
+                <span class="contador" th:text="${#lists.size(motos)} + ' resultados'">0 resultados</span>
+            </div>
+
+            <div class="grid-motos" th:if="${not #lists.isEmpty(motos)}">
+                <article class="card-moto" th:each="moto : ${motos}">
+                    <div class="card-media" th:switch="${moto.modelo}">
+                        <img th:case="'MT-07'"
+                             src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80"
+                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+                        <img th:case="'Z900'"
+							 src="https://images.unsplash.com/photo-1558981852-426c6c22a060?auto=format&fit=crop&w=900&q=80"                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+                        <img th:case="'CB500F'"
+                             src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=900&q=80"
+                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+                        <img th:case="'Monster'"
+                             src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=900&q=80"
+                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+                        <img th:case="'F 900 R'"
+                             src="https://images.unsplash.com/photo-1558980664-10e7170b5df9?auto=format&fit=crop&w=900&q=80"
+                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+                        <img th:case="'V-Strom 800'"
+                             src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"
+                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+                        <img th:case="*"
+                             src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80"
+                             th:alt="${moto.marca + ' ' + moto.modelo}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer">
+
+                        <span class="badge badge-flotante" th:text="${moto.marca}">Marca</span>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 th:text="${moto.modelo}">Modelo</h3>
+                        <p class="specs">
+                            <span th:text="${moto.cilindrada} + ' cc'">0 cc</span>
+                            <span>·</span>
+                            <strong th:text="${#numbers.formatDecimal(moto.precio, 1, 'POINT', 2, 'COMMA')} + ' €'">0,00 €</strong>
+                        </p>
+                        <p class="descripcion-corta" th:text="${moto.descripcion}">Descripción breve</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <a th:href="@{/motos/{id}(id=${moto.id})}" class="btn btn-detalle">Ver detalles →</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="vacio" th:if="${#lists.isEmpty(motos)}">
+                <p>No se encontraron motos que coincidan con tu búsqueda.</p>
+                <a th:href="@{/}" class="btn btn-primary">Ver todas las motos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>MotoGarage · Proyecto Spring Boot + Thymeleaf</p>
+        </div>
+    </footer>
+</body>
+</html>
